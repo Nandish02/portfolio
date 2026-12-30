@@ -238,7 +238,7 @@ function Home() {
         >
           <a
             ref={ctaRef}
-            href="https://drive.google.com/file/d/1-16cCnyobcx8S2wksHEGydpL2Faiq5kz/view?usp=sharing"
+            href="https://drive.google.com/file/d/1BdbfdwleEInxwnBQgEx6rJhtvOwoifLJ/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             data-track="resume"

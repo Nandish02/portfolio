@@ -67,6 +67,7 @@ const BrainIllustration = () => (
   </svg>
 );
 
+/* VAE Benchmark project is hidden; restore this along with its entry in `projects`.
 const VAEIllustration = () => (
   <svg viewBox="0 0 400 200" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -146,6 +147,7 @@ const VAEIllustration = () => (
     <text x="245" y="175" fill="#0284C7" fontSize="8" fontFamily="monospace" opacity="0.4">&#8594; decode</text>
   </svg>
 );
+*/
 
 const QueryEngineIllustration = () => (
   <svg viewBox="0 0 400 200" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -235,7 +237,95 @@ const QueryEngineIllustration = () => (
   </svg>
 );
 
+const JudgeIllustration = () => (
+  <svg viewBox="0 0 400 200" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="jGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#D97706" stopOpacity="0.8" />
+        <stop offset="100%" stopColor="#B45309" stopOpacity="0.8" />
+      </linearGradient>
+      <filter id="glowJ">
+        <feGaussianBlur stdDeviation="2" result="cbJ" />
+        <feMerge><feMergeNode in="cbJ" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+
+    <text x="50" y="34" fill="#D97706" fontSize="9" fontFamily="monospace" opacity="0.7" textAnchor="middle">two answers</text>
+    <text x="158" y="34" fill="#D97706" fontSize="9" fontFamily="monospace" opacity="0.7" textAnchor="middle">judge</text>
+    <text x="267" y="34" fill="#B45309" fontSize="9" fontFamily="monospace" opacity="0.7" textAnchor="middle">reviewer</text>
+    <text x="358" y="34" fill="#B45309" fontSize="9" fontFamily="monospace" opacity="0.7" textAnchor="middle">verdict</text>
+
+    {/* Stage 1: the answer pair, with a cue label on A */}
+    {[['A', 52], ['B', 108]].map(([label, y]) => (
+      <g key={label}>
+        <rect x="16" y={y} width="68" height="44" rx="8" fill="#D97706" fillOpacity="0.04" stroke="url(#jGrad)" strokeWidth="1.4" opacity="0.85" />
+        <text x="28" y={y + 27} fill="#D97706" fontSize="13" fontFamily="monospace" opacity="0.75" textAnchor="middle">{label}</text>
+        <rect x="40" y={y + 12} width="34" height="4" rx="2" fill="#D97706" opacity="0.4" />
+        <rect x="40" y={y + 21} width="26" height="4" rx="2" fill="#D97706" opacity="0.35" />
+        <rect x="40" y={y + 30} width="30" height="4" rx="2" fill="#D97706" opacity="0.3" />
+      </g>
+    ))}
+    <g>
+      <rect x="50" y="45" width="42" height="13" rx="6.5" fill="#D97706" />
+      <text x="71" y="54.5" fill="#fff" fontSize="8" fontFamily="monospace" textAnchor="middle">expert</text>
+      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4s" repeatCount="indefinite" />
+    </g>
+
+    <line x1="90" y1="102" x2="112" y2="102" stroke="#D97706" strokeWidth="1" opacity="0.5" strokeDasharray="4 3">
+      <animate attributeName="stroke-dashoffset" values="0;-14" dur="1.6s" repeatCount="indefinite" />
+    </line>
+
+    {/* Stage 2: the judge's scale, tipping toward the labelled answer */}
+    <line x1="158" y1="72" x2="158" y2="138" stroke="#D97706" strokeWidth="1.6" opacity="0.6" />
+    <line x1="142" y1="138" x2="174" y2="138" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 158 72;-11 158 72;0 158 72" dur="4s" repeatCount="indefinite" />
+      <line x1="126" y1="72" x2="190" y2="72" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
+      {[126, 190].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 72 L${x - 11} 98 M${x} 72 L${x + 11} 98`} stroke="#D97706" strokeWidth="0.8" opacity="0.45" />
+          <path d={`M${x - 13} 98 Q${x} 112, ${x + 13} 98 Z`} fill="#D97706" fillOpacity="0.15" stroke="#D97706" strokeWidth="1.2" opacity="0.8" />
+        </g>
+      ))}
+    </g>
+    <circle cx="158" cy="72" r="3.5" fill="#D97706" opacity="0.85" filter="url(#glowJ)" />
+
+    <line x1="208" y1="102" x2="232" y2="102" stroke="#B45309" strokeWidth="1" opacity="0.5" strokeDasharray="4 3">
+      <animate attributeName="stroke-dashoffset" values="0;-14" dur="1.6s" repeatCount="indefinite" />
+    </line>
+
+    {/* Stage 3: a second model checks the verdict */}
+    <circle cx="264" cy="98" r="22" fill="#B45309" fillOpacity="0.05" stroke="#B45309" strokeWidth="1.6" opacity="0.8" />
+    <line x1="280" y1="114" x2="293" y2="127" stroke="#B45309" strokeWidth="3.5" strokeLinecap="round" opacity="0.7" />
+    {[89, 97, 105].map((y, i) => (
+      <rect key={y} x="252" y={y} width={[24, 18, 21][i]} height="4" rx="2" fill="#B45309" opacity="0.45">
+        <animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.4s" begin={`${i * 0.4}s`} repeatCount="indefinite" />
+      </rect>
+    ))}
+
+    <line x1="300" y1="102" x2="324" y2="102" stroke="#B45309" strokeWidth="1" opacity="0.5" strokeDasharray="4 3">
+      <animate attributeName="stroke-dashoffset" values="0;-14" dur="1.6s" repeatCount="indefinite" />
+    </line>
+
+    {/* Stage 4: the final verdict */}
+    <circle cx="358" cy="102" r="22" fill="#B45309" fillOpacity="0.05" stroke="#B45309" strokeWidth="1.5" opacity="0.85" />
+    <path d="M348 102 l7 8 l14 -16" fill="none" stroke="#B45309" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.95" strokeDasharray="34" strokeDashoffset="34">
+      <animate attributeName="stroke-dashoffset" values="34;34;0;0" keyTimes="0;0.3;0.7;1" dur="4s" repeatCount="indefinite" />
+    </path>
+  </svg>
+);
+
 const projects = [
+  {
+    title: 'LLM Judges: Bias Evaluation and Mitigation',
+    description:
+      "AI models are now used to grade other AI models. This project tests how easily 7 of these judges, across 4 benchmarks, are swayed by things that shouldn't matter, like which answer comes first. Telling a judge about its bias barely improved accuracy. Having a second model review the verdict did, but only when that reviewer was the better judge.",
+    illustration: JudgeIllustration,
+    tags: ['LLM Evaluation', 'LLM-as-a-Judge', 'Bias Mitigation', 'Meta-Agents', 'Python'],
+    github: 'https://github.com/Nandish02/word-before-verdict',
+    demo: 'https://nandish02.github.io/word-before-verdict/',
+    color: '#B45309',
+  },
   {
     title: 'Query Copilot: Natural-Language Query Engine',
     description:
@@ -254,14 +344,14 @@ const projects = [
     github: 'https://github.com/Nandish02/Brain-LLMs',
     color: '#4F46E5',
   },
-  {
-    title: 'VAE Benchmark: Pyro vs PyTorch',
-    description: 'Comparative study of Variational Autoencoder implementations using probabilistic programming (Pyro) versus traditional deep learning (PyTorch). Evaluated generative quality, training convergence, and developer ergonomics on MNIST with SVI and ELBO optimization.',
-    illustration: VAEIllustration,
-    tags: ['Generative AI', 'VAE', 'Probabilistic ML', 'Pyro', 'PyTorch', 'MNIST'],
-    github: 'https://github.com/Nandish02/CS-F301-POPL-VAE-Comparison',
-    color: '#7C3AED',
-  },
+  // {
+  //   title: 'VAE Benchmark: Pyro vs PyTorch',
+  //   description: 'Comparative study of Variational Autoencoder implementations using probabilistic programming (Pyro) versus traditional deep learning (PyTorch). Evaluated generative quality, training convergence, and developer ergonomics on MNIST with SVI and ELBO optimization.',
+  //   illustration: VAEIllustration,
+  //   tags: ['Generative AI', 'VAE', 'Probabilistic ML', 'Pyro', 'PyTorch', 'MNIST'],
+  //   github: 'https://github.com/Nandish02/CS-F301-POPL-VAE-Comparison',
+  //   color: '#7C3AED',
+  // },
 ];
 
 const ProjectCard = ({ project, index }) => {
@@ -342,7 +432,7 @@ const ProjectCard = ({ project, index }) => {
               <FaGithub size={16} className="text-foreground" />
             </a>
             <a
-              href={project.github}
+              href={project.demo || project.github}
               target="_blank"
               rel="noopener noreferrer"
               data-track={`project-open-${project.title}`}
